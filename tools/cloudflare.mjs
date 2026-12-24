@@ -11,7 +11,7 @@
 // What is parsed, and from where:
 //   - developers.cloudflare.com/llms.txt   every product, its category, docs link, one-line description
 //   - <product>/llms.txt                   the product's Pricing page, when it has one
-//   - www.cloudflare.com/sitemap.xml       every /products/<slug> marketing page
+//   - www.cloudflare.com/sitemap.xml       every /products/<slug> marketing page (an index of sitemaps)
 //   - www.cloudflare.com/products/<slug>   the page title and meta description
 //
 // It writes the page twice: cloudflare/index.html for people, cloudflare.md for AI tools.
@@ -115,6 +115,14 @@ function findPricing(text) {
     .filter((url) => /\/pricing\/$/.test(url))
     .sort((a, b) => a.split('/').length - b.split('/').length);
   return links[0] || '';
+}
+
+// The sitemap may be an index of smaller ones (it is, since December 2026): fetch those too, joined.
+async function getSitemap(url) {
+  const xml = await get(url);
+  if (!xml.includes('<sitemapindex')) return xml;
+  const parts = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim());
+  return (await pool(parts, 4, get)).join('\n');
 }
 
 function parseSitemap(xml) {
@@ -298,7 +306,7 @@ await pool(directory, 8, async (p) => {
 });
 
 // 3. Every marketing page, and what it says about itself.
-const sitemap = parseSitemap(await get(`${WWW}/sitemap.xml`));
+const sitemap = parseSitemap(await getSitemap(`${WWW}/sitemap.xml`));
 const meta = Object.fromEntries(
   await pool(sitemap, 8, async (slug) => [slug, parseMeta(await get(`${WWW}/products/${slug}`))]),
 );
@@ -336,14 +344,16 @@ for (const [id, c] of Object.entries(entries)) {
 
 function merge(p, c) {
   for (const slug of [].concat(c.www || [])) claimed.add(slug);
+  // Usually a /products/<slug>; a full URL is for a product page the sitemap lists elsewhere, or not at all.
   const www = [].concat(c.www || [])[0];
-  if (www && !sitemap.includes(www)) warnings.push(`marketing page gone from sitemap: /products/${www} (${p.id})`);
+  const full = www?.startsWith('https://');
+  if (www && !full && !sitemap.includes(www)) warnings.push(`marketing page gone from sitemap: /products/${www} (${p.id})`);
   return {
     ...p,
     name: c.name || p.name,
     group: c.group || p.group,
     docs: c.docs || p.docs,
-    www: www ? `${WWW}/products/${www}/` : '',
+    www: full ? www : www ? `${WWW}/products/${www}/` : '',
     description: c.description || p.description,
     pricing: c.pricing ?? p.pricing ?? '',
     alternatives: c.alternatives || [],

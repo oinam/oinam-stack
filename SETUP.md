@@ -25,7 +25,7 @@ What comes from where:
 | Column        | Source                                                                                  |
 | ------------- | --------------------------------------------------------------------------------------- |
 | Products      | [developers.cloudflare.com/llms.txt](https://developers.cloudflare.com/llms.txt), by category |
-| Product page  | `/products/*` in [cloudflare.com/sitemap.xml](https://www.cloudflare.com/sitemap.xml)    |
+| Product page  | `/products/*` in [cloudflare.com/sitemap.xml](https://www.cloudflare.com/sitemap.xml) and the sitemaps it lists |
 | What it does  | The docs' one-line description; the product page's meta description for the rest      |
 | Pricing link  | The `/pricing/` page in each product's own `llms.txt`                                   |
 | Alternatives, Cost | Written by hand in `data/cloudflare.json`, checked against Cloudflare's pricing pages |

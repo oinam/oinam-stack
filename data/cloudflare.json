@@ -1,5 +1,5 @@
 {
-  "checked": "2026-11-06",
+  "checked": "2026-12-24",
   "groupOrder": [
     "Developer platform",
     "Application performance",
@@ -131,7 +131,7 @@
     "ai-search": {
       "www": "ai-search",
       "pricing": "https://developers.cloudflare.com/ai-search/platform/limits-pricing/",
-      "cost": "Free monthly: 5M ingestion tokens, 10 GB-mo, 1K semantic + 1K full-text queries · Then $0.75/M tokens, $2/GB-mo, $0.75/1K semantic, $0.10/1K full-text queries · Billing from Dec 1, 2026",
+      "cost": "Free monthly: 5M ingestion tokens, 10 GB-mo, 1K semantic + 1K full-text queries · Then $0.75/M tokens, $2/GB-mo, $0.75/1K semantic, $0.10/1K full-text queries",
       "alternatives": [
         {
           "name": "Amazon Bedrock Knowledge Bases",
@@ -197,7 +197,7 @@
         },
         {
           "name": "Protect AI LLM Guard",
-          "url": "https://protectai.com/llm-guard",
+          "url": "https://github.com/protectai/llm-guard",
           "note": "open source"
         },
         {
@@ -262,7 +262,7 @@
       ]
     },
     "argo-smart-routing": {
-      "www": "argo-smart-routing",
+      "www": "https://www.cloudflare.com/application-services/products/argo-smart-routing/",
       "cost": "Paid add-on: Smart Shield + Argo from $5/mo, plus usage-based billing · Needs a billing profile · Attack traffic mitigated by Cloudflare is not billed",
       "alternatives": [
         {
@@ -284,7 +284,7 @@
     },
     "artifacts": {
       "www": "artifacts",
-      "cost": "Workers Paid ($5/mo) only · 10K ops + 1 GB included · Then $0.15/1K ops, $0.50/GB-mo · Billing starts Nov 12, 2026",
+      "cost": "Free: 1K ops/day, 100 MB (32 MB per repo) · Workers Paid ($5/mo): 10K ops + 1 GB/mo incl., then $0.15/1K ops, $0.50/GB-mo · Per-repository charge announced, not billed yet",
       "alternatives": [
         {
           "name": "GitHub",
@@ -468,7 +468,7 @@
       "group": "Application performance",
       "www": "cache-reserve",
       "docs": "https://developers.cloudflare.com/cache/advanced-configuration/cache-reserve/",
-      "cost": "Usage-based: $0.015/GB-month storage + $4.50/M writes + $0.36/M reads · Needs a paid plan · CDN itself stays free",
+      "cost": "Usage-based: $0.015/GB-month storage + $4.50/M writes + $0.36/M reads · Storage rises to $0.0185/GB-month: Jan 1, 2027 for new subscriptions, Mar 15, 2027 for existing · Needs a paid plan · CDN itself stays free",
       "alternatives": [
         {
           "name": "Amazon CloudFront Origin Shield",
@@ -507,7 +507,7 @@
       ]
     },
     "client-side-security": {
-      "www": "page-shield",
+      "www": "https://www.cloudflare.com/products/client-side-security/",
       "cost": "Free: script monitoring · Business ($200/mo): connection and cookie monitoring, alerts · Advanced add-on: $0.099/1k requests (malicious script and code change detection)",
       "alternatives": [
         {
@@ -722,6 +722,27 @@
         }
       ]
     },
+    "casb": {
+      "name": "CASB",
+      "group": "Cloudflare One",
+      "www": "casb",
+      "docs": "https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/",
+      "cost": "Free: up to 2 integrations, on all Zero Trust plans · Finding details need Enterprise · Price not published",
+      "alternatives": [
+        {
+          "name": "Netskope",
+          "url": "https://www.netskope.com/"
+        },
+        {
+          "name": "Microsoft Defender for Cloud Apps",
+          "url": "https://learn.microsoft.com/en-us/defender-cloud-apps/what-is-defender-for-cloud-apps"
+        },
+        {
+          "name": "Zscaler CASB",
+          "url": "https://www.zscaler.com/products-and-solutions/cloud-access-security-broker-casb"
+        }
+      ]
+    },
     "dns": {
       "www": "dns",
       "cost": "Free on all plans · Enterprise only: Foundation DNS · DNS Firewall is an Enterprise-only paid add-on",
@@ -833,7 +854,7 @@
     },
     "email-service": {
       "www": "email-service",
-      "cost": "Workers Paid ($5/mo) for sending: 3,000 emails/mo incl., then $0.35/1K · Inbound routing free and unlimited · Free plan: verified addresses only",
+      "cost": "Workers Free: sending to verified addresses only, free · Workers Paid ($5/mo): 3,000 emails/mo to anyone incl., then $0.35/1K · Inbound routing free and unlimited",
       "alternatives": [
         {
           "name": "Amazon SES",
@@ -1053,7 +1074,7 @@
     },
     "observability": {
       "www": "log-explorer",
-      "cost": "From Dec 1, 2026, logs and traces share one allowance · Free: 0.5 GB/day ingested, 7-day retention · Paid: 50 GB + 10 GB-mo incl., then $0.25/GB, $0.10/GB-mo · Log Explorer (legacy) $1/GB, 30-day retention",
+      "cost": "Logs and traces share one allowance · Free: 0.5 GB/day ingested, 7-day retention · Paid: 50 GB + 10 GB-mo incl., then $0.25/GB, $0.10/GB-mo · Log Explorer (legacy) $1/GB, 30-day retention",
       "alternatives": [
         {
           "name": "Datadog",
@@ -1135,7 +1156,7 @@
       "alternatives": [
         {
           "name": "ntopng",
-          "url": "https://www.ntop.org/products/traffic-analysis/ntop/",
+          "url": "https://www.ntop.org/products/traffic-analysis/ntopng/",
           "note": "open source"
         },
         {
@@ -1226,7 +1247,7 @@
     },
     "r2": {
       "www": "r2",
-      "cost": "Free: 10 GB-month, 1M Class A, 10M Class B ops · Then $0.015/GB-month, $4.50/M Class A, $0.36/M Class B · No egress fees",
+      "cost": "Free: 10 GB-month, 1M Class A, 10M Class B ops · Then $0.015/GB-month, $4.50/M Class A, $0.36/M Class B · Storage rises to $0.0185/GB-month: Jan 1, 2027 for new subscriptions, Mar 15, 2027 for existing · No egress fees",
       "alternatives": [
         {
           "name": "Amazon S3",
@@ -1639,8 +1660,8 @@
       "group": "Developer platform",
       "www": "workers-observability",
       "docs": "https://developers.cloudflare.com/workers/observability/",
-      "pricing": "https://developers.cloudflare.com/workers/observability/logs/workers-logs/#pricing",
-      "cost": "Free: 200K log events/day, 3-day retention · Workers Paid: 20M events/mo incl., then $0.60/M events, 7-day retention · From Dec 1, 2026: Cloudflare Observability pricing",
+      "pricing": "https://developers.cloudflare.com/observability/pricing/",
+      "cost": "Cloudflare Observability pricing since Dec 1, 2026, in one shared allowance · Free: 0.5 GB/day, 7-day retention · Paid: 50 GB + 10 GB-mo incl., then $0.25/GB, $0.10/GB-mo",
       "alternatives": [
         {
           "name": "Datadog",
@@ -1712,23 +1733,24 @@
         }
       ]
     },
-    "ohttp-relay": {
-      "cost": "Enterprise only · Closed beta for select privacy-oriented partners · Contact sales",
+    "ohttp": {
+      "pricing": "https://developers.cloudflare.com/ohttp/gateway/#pricing",
+      "cost": "Gateway: add-on to Pro, Business and Enterprise, 1M requests/mo free, then $5/M · Relay: closed beta for select partners, contact sales",
       "alternatives": [
         {
           "name": "Fastly OHTTP Relay",
-          "url": "https://www.fastly.com/documentation/guides/integrations/other-integrations/oblivious-http-relay/",
+          "url": "https://docs.fastly.com/products/oblivious-http-relay",
           "note": "managed relay"
         },
         {
-          "name": "Oblivious HTTP (ohttp-rs)",
-          "url": "https://github.com/martinthomson/ohttp",
-          "note": "open source"
+          "name": "privacy-gateway-server-go",
+          "url": "https://github.com/cloudflare/privacy-gateway-server-go",
+          "note": "self-hosted gateway, by Cloudflare, open source"
         },
         {
-          "name": "Apple iCloud Private Relay",
-          "url": "https://support.apple.com/en-us/102602",
-          "note": "closest equivalent"
+          "name": "ohttp (Rust)",
+          "url": "https://github.com/martinthomson/ohttp",
+          "note": "library, open source"
         }
       ]
     },
@@ -1776,9 +1798,9 @@
           "note": "consumer VPN"
         },
         {
-          "name": "MASQUE (RFC 9298) proxies",
-          "url": "https://github.com/masque-wg",
-          "note": "open source"
+          "name": "masque-go",
+          "url": "https://github.com/quic-go/masque-go",
+          "note": "MASQUE proxy, open source"
         }
       ]
     },
@@ -1926,7 +1948,7 @@
       ]
     },
     "cf": {
-      "cost": "Beta · No CLI charge published · Resources it manages are billed at their own product rates",
+      "cost": "No CLI charge published · Resources it manages are billed at their own product rates",
       "alternatives": [
         {
           "name": "AWS CLI",
@@ -2626,6 +2648,46 @@
           "name": "SearXNG",
           "url": "https://docs.searxng.org/",
           "note": "open source"
+        }
+      ]
+    },
+    "network-quality": {
+      "cost": "Private beta · Request access through your account team · Pricing not published",
+      "alternatives": [
+        {
+          "name": "Speedtest Custom",
+          "url": "https://www.ookla.com/speedtest-custom",
+          "note": "Ookla"
+        },
+        {
+          "name": "M-Lab NDT",
+          "url": "https://www.measurementlab.net/tests/ndt/",
+          "note": "open source"
+        },
+        {
+          "name": "LibreSpeed",
+          "url": "https://librespeed.org/",
+          "note": "self-hosted, open source"
+        }
+      ]
+    },
+    "agent-readiness": {
+      "cost": "Not published · Docs state no plan or price",
+      "alternatives": [
+        {
+          "name": "Lighthouse",
+          "url": "https://developer.chrome.com/docs/lighthouse/overview",
+          "note": "site audits, open source"
+        },
+        {
+          "name": "llms.txt",
+          "url": "https://llmstxt.org/",
+          "note": "by hand, open format"
+        },
+        {
+          "name": "Profound",
+          "url": "https://www.tryprofound.com/",
+          "note": "AI visibility"
         }
       ]
     }

@@ -1,0 +1,6 @@
+# Everyone is welcome, AI included: search, AI answers, and AI training.
+# Markdown versions of the pages are listed in https://stack.oinam.com/llms.txt
+
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+Allow: /
